@@ -1,0 +1,514 @@
+{% extends "portfolio/base.html" %}
+{% load static %}
+
+{% block title %}{{ profile.full_name|default:"Milan Magrati" }} — {{ profile.role_title|default:"AI Engineer" }}{% endblock %}
+
+{% block content %}
+<!-- Navigation -->
+<header class="navbar" id="navbar">
+  <div class="container navbar__inner">
+    <a href="#top" class="brand" aria-label="Milan Magrati Home">
+      <span class="brand__mark">MM</span>
+      <span class="brand__text">
+        <span class="brand__name">{{ profile.full_name|default:"Milan Magrati" }}</span>
+        <span class="brand__sub">ai.engineer</span>
+      </span>
+    </a>
+
+    <nav class="nav-links" aria-label="Primary Navigation">
+      <a href="#about" class="nav-link">About</a>
+      <a href="#expertise" class="nav-link">Expertise</a>
+      <a href="#projects" class="nav-link">Projects</a>
+      <a href="#education" class="nav-link">Education</a>
+      <a href="#contact" class="nav-link">Contact</a>
+    </nav>
+
+    <div class="navbar__actions">
+      <a href="#contact" class="btn btn--primary btn--sm">Let's Talk</a>
+      <button class="nav-toggle" id="navToggle" type="button" aria-label="Toggle navigation menu" aria-expanded="false">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Mobile Drawer -->
+  <div class="mobile-drawer" id="mobileDrawer" aria-hidden="true">
+    <a href="#about" class="mobile-drawer__link">About</a>
+    <a href="#expertise" class="mobile-drawer__link">Expertise</a>
+    <a href="#projects" class="mobile-drawer__link">Projects</a>
+    <a href="#education" class="mobile-drawer__link">Education</a>
+    <a href="#contact" class="mobile-drawer__link">Contact</a>
+    <a href="#contact" class="btn btn--primary mobile-drawer__cta">Start a Conversation</a>
+  </div>
+</header>
+
+<main id="top">
+  <!-- Hero Section -->
+  <section class="hero">
+    <canvas id="neuralCanvas" class="hero__canvas" aria-hidden="true"></canvas>
+    <div class="container hero__grid">
+      <div class="hero__content reveal">
+        <div class="status-pill">
+          <span class="status-pill__dot" aria-hidden="true"></span>
+          <span>{{ profile.availability_status|default:"Available for AI Engineering Roles & Collaborations" }}</span>
+        </div>
+
+        <p class="hero__eyebrow">
+          <span class="mono-tag">// HELLO, WORLD — I AM</span>
+        </p>
+
+        <h1 class="hero__title">
+          {{ profile.full_name|default:"Milan Magrati" }}
+          <span class="hero__role">
+            {{ profile.role_title|default:"AI Engineer" }}
+            <span class="hero__role-divider" aria-hidden="true">/</span>
+            <span class="hero__rotating" id="rotatingRole" data-roles='["LLM Systems","Autonomous Agents","Deep Learning","Django AI Backends"]'>LLM Systems</span>
+          </span>
+        </h1>
+
+        <p class="hero__description">
+          {{ profile.tagline|default:"Architecting production-ready LLM applications, autonomous AI agents, and high-throughput deep learning systems from research to deployment." }}
+        </p>
+
+        <div class="hero__credential">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <path d="M22 10v6M2 10l10-5 10 5-10 5z"/>
+            <path d="M6 12v5c3 3 9 3 12 0v-5"/>
+          </svg>
+          <span>{{ profile.education|default:"Bachelor of Engineering in Information Technology" }}</span>
+        </div>
+
+        <div class="hero__actions">
+          <a href="#projects" class="btn btn--primary btn--lg">
+            Explore Selected Work
+            <svg class="icon icon--sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M5 12h14M13 5l7 7-7 7"/>
+            </svg>
+          </a>
+          <a href="#contact" class="btn btn--ghost btn--lg">Get in Touch</a>
+        </div>
+
+        <div class="hero__socials">
+          {% if profile.github_url %}
+          <a href="{{ profile.github_url }}" target="_blank" rel="noopener noreferrer" class="social-chip" aria-label="GitHub">
+            <svg class="icon icon--sm" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a12 12 0 0 0-3.79 23.39c.6.11.82-.26.82-.58v-2.04c-3.34.73-4.04-1.61-4.04-1.61-.55-1.38-1.33-1.75-1.33-1.75-1.09-.74.08-.73.08-.73 1.2.09 1.84 1.24 1.84 1.24 1.07 1.83 2.81 1.3 3.5.99.11-.78.42-1.3.76-1.6-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.13-.3-.54-1.52.12-3.18 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.29-1.55 3.3-1.23 3.3-1.23.66 1.66.25 2.88.12 3.18.77.84 1.24 1.91 1.24 3.22 0 4.61-2.81 5.62-5.48 5.92.43.37.81 1.1.81 2.22v3.29c0 .32.22.7.82.58A12 12 0 0 0 12 .5z"/></svg>
+            <span>GitHub</span>
+          </a>
+          {% endif %}
+          {% if profile.linkedin_url %}
+          <a href="{{ profile.linkedin_url }}" target="_blank" rel="noopener noreferrer" class="social-chip" aria-label="LinkedIn">
+            <svg class="icon icon--sm" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5zM3 9h4v12H3V9zm7 0h3.8v1.64h.05c.53-1 1.82-2.06 3.75-2.06 4.01 0 4.75 2.64 4.75 6.08V21h-4v-5.58c0-1.33-.02-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.95V21h-4V9z"/></svg>
+            <span>LinkedIn</span>
+          </a>
+          {% endif %}
+          {% if profile.x_url %}
+          <a href="{{ profile.x_url }}" target="_blank" rel="noopener noreferrer" class="social-chip" aria-label="X">
+            <svg class="icon icon--sm" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+            <span>X / Twitter</span>
+          </a>
+          {% endif %}
+        </div>
+      </div>
+
+      <!-- Interactive Neural Terminal Widget -->
+      <div class="hero__terminal reveal reveal--delay">
+        <div class="terminal">
+          <div class="terminal__header">
+            <div class="terminal__dots" aria-hidden="true">
+              <span class="dot dot--red"></span>
+              <span class="dot dot--amber"></span>
+              <span class="dot dot--green"></span>
+            </div>
+            <span class="terminal__title">milan@ai-engine ~ interactive-cli</span>
+            <span class="terminal__badge">DJANGO 6.1 • ONLINE</span>
+          </div>
+
+          <div class="terminal__body" id="terminalOutput" role="log" aria-live="polite">
+            <div class="term-line">
+              <span class="term-prompt">$</span>
+              <span class="term-cmd">inspect --profile milan-magrati</span>
+            </div>
+            <div class="term-card">
+              <div class="term-kv"><span>name</span><strong>{{ profile.full_name|default:"Milan Magrati" }}</strong></div>
+              <div class="term-kv"><span>role</span><strong class="text-cyan">{{ profile.role_title|default:"AI Engineer" }}</strong></div>
+              <div class="term-kv"><span>degree</span><strong>B.E. in Information Technology</strong></div>
+              <div class="term-kv"><span>stack</span><strong>Python • PyTorch • LLMs • Django • JS</strong></div>
+              <div class="term-kv"><span>status</span><strong class="text-emerald">● Ready to build intelligent systems</strong></div>
+            </div>
+            <div class="term-hint">Try clicking a command below or type <code>help</code>:</div>
+          </div>
+
+          <div class="terminal__quick-cmds" aria-label="Quick terminal commands">
+            <button type="button" class="term-chip" data-cmd="whoami">whoami</button>
+            <button type="button" class="term-chip" data-cmd="education">education</button>
+            <button type="button" class="term-chip" data-cmd="skills">skills</button>
+            <button type="button" class="term-chip" data-cmd="projects">projects</button>
+            <button type="button" class="term-chip" data-cmd="contact">contact</button>
+            <button type="button" class="term-chip" data-cmd="clear">clear</button>
+          </div>
+
+          <form class="terminal__input-row" id="terminalForm" autocomplete="off">
+            <label for="terminalInput" class="sr-only">Enter terminal command</label>
+            <span class="term-prompt">milan@ai:~$</span>
+            <input type="text" id="terminalInput" class="terminal__input" placeholder="Type 'help', 'skills', 'projects'..." spellcheck="false">
+            <button type="submit" class="terminal__submit" aria-label="Run command">↵</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Engineering Telemetry Strip -->
+  <section class="metrics-strip" aria-label="Key Engineering Highlights">
+    <div class="container metrics-strip__grid">
+      <div class="metric-item reveal">
+        <span class="metric-item__value">B.E. IT</span>
+        <span class="metric-item__label">Bachelor of Engineering in Information Technology</span>
+      </div>
+      <div class="metric-item reveal">
+        <span class="metric-item__value" data-count="4" data-suffix="+">4+</span>
+        <span class="metric-item__label">Flagship AI & LLM Production Architectures</span>
+      </div>
+      <div class="metric-item reveal">
+        <span class="metric-item__value">End-to-End</span>
+        <span class="metric-item__label">Model Training → Django API → Interactive Web UI</span>
+      </div>
+      <div class="metric-item reveal">
+        <span class="metric-item__value">Eval-First</span>
+        <span class="metric-item__label">Grounded RAG, Guardrails & Continuous Telemetry</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- About & Engineering Capabilities Bento -->
+  <section class="section" id="about">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="mono-tag">01 // ABOUT & PHILOSOPHY</span>
+        <h2 class="section-title">Engineering intelligence that ships cleanly to production.</h2>
+      </div>
+
+      <div class="bento-grid">
+        <article class="bento-card bento-card--wide reveal">
+          <div class="bento-card__badge">Identity & Engineering Mindset</div>
+          <h3 class="bento-card__title">Bridging Information Technology rigor with frontier AI.</h3>
+          <p class="bento-card__text">
+            {{ profile.bio }}
+          </p>
+          <div class="principles-row">
+            <div class="principle">
+              <span class="principle__num">01</span>
+              <div>
+                <h4>Systems Thinking</h4>
+                <p>Clean data models, deterministic APIs, and low-latency inference architectures.</p>
+              </div>
+            </div>
+            <div class="principle">
+              <span class="principle__num">02</span>
+              <div>
+                <h4>Measurable AI</h4>
+                <p>Offline evals, faithfulness scoring, and drift detection over guesswork.</p>
+              </div>
+            </div>
+            <div class="principle">
+              <span class="principle__num">03</span>
+              <div>
+                <h4>Full-Stack Craft</h4>
+                <p>Python & Django backends paired with crisp, human-centered web experiences.</p>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="bento-card reveal">
+          <div class="bento-icon bento-icon--cyan">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2a4 4 0 0 1 4 4v2a4 4 0 0 1-8 0V6a4 4 0 0 1 4-4z"/><path d="M6 10v1a6 6 0 0 0 12 0v-1"/><path d="M12 17v5"/><path d="M8 22h8"/></svg>
+          </div>
+          <h3 class="bento-card__title">Generative AI & Hybrid RAG</h3>
+          <p class="bento-card__text">Citation-grounded retrieval combining vector search, BM25, reranking, and structured output verification.</p>
+        </article>
+
+        <article class="bento-card reveal">
+          <div class="bento-icon bento-icon--violet">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="3"/><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/></svg>
+          </div>
+          <h3 class="bento-card__title">Autonomous Multi-Agent Workflows</h3>
+          <p class="bento-card__text">Tool-calling reasoning loops with planner/verifier stages, memory compression, and resilient fallbacks.</p>
+        </article>
+
+        <article class="bento-card reveal">
+          <div class="bento-icon bento-icon--emerald">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="12" cy="12" r="4"/><path d="M3 9h3M18 9h3M3 15h3M18 15h3"/></svg>
+          </div>
+          <h3 class="bento-card__title">Deep Learning & Computer Vision</h3>
+          <p class="bento-card__text">Custom PyTorch architectures, LoRA fine-tuning, and ONNX quantization for real-time edge inference.</p>
+        </article>
+
+        <article class="bento-card reveal">
+          <div class="bento-icon bento-icon--amber">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 6h16M4 12h16M4 18h10"/><circle cx="18" cy="18" r="3"/></svg>
+          </div>
+          <h3 class="bento-card__title">Django & Production MLOps</h3>
+          <p class="bento-card__text">Scalable Django backends, async streaming endpoints, Docker deployments, and automated eval pipelines.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Technical Expertise / Filterable Stack -->
+  <section class="section section--alt" id="expertise">
+    <div class="container">
+      <div class="section-header section-header--split reveal">
+        <div>
+          <span class="mono-tag">02 // TECHNICAL ARSENAL</span>
+          <h2 class="section-title">Core AI, ML & Full-Stack Capabilities.</h2>
+        </div>
+
+        <div class="filter-bar" role="tablist" aria-label="Filter technical skills">
+          <button type="button" class="filter-btn is-active" data-skill-filter="all" role="tab" aria-selected="true">All Stack</button>
+          {% for key, label in skill_categories %}
+          <button type="button" class="filter-btn" data-skill-filter="{{ key }}" role="tab" aria-selected="false">{{ label }}</button>
+          {% endfor %}
+        </div>
+      </div>
+
+      <div class="skills-grid" id="skillsGrid">
+        {% for skill in skills %}
+        <div class="skill-card reveal" data-skill-category="{{ skill.category }}">
+          <div class="skill-card__top">
+            <span class="skill-card__name">{{ skill.name }}</span>
+            <span class="skill-card__pct">{{ skill.proficiency }}%</span>
+          </div>
+          <div class="skill-card__bar" role="progressbar" aria-valuenow="{{ skill.proficiency }}" aria-valuemin="0" aria-valuemax="100">
+            <div class="skill-card__fill" style="--level: {{ skill.proficiency }}%;"></div>
+          </div>
+          <span class="skill-card__cat">{{ skill.get_category_display }}</span>
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+  </section>
+
+  <!-- Featured AI Projects Showcase -->
+  <section class="section" id="projects">
+    <div class="container">
+      <div class="section-header section-header--split reveal">
+        <div>
+          <span class="mono-tag">03 // SELECTED ARCHITECTURES</span>
+          <h2 class="section-title">Featured AI Engineering Systems.</h2>
+        </div>
+
+        <div class="filter-bar" role="tablist" aria-label="Filter featured projects">
+          <button type="button" class="filter-btn is-active" data-project-filter="all" role="tab" aria-selected="true">All Systems</button>
+          {% for key, label in project_categories %}
+          <button type="button" class="filter-btn" data-project-filter="{{ key }}" role="tab" aria-selected="false">{{ label }}</button>
+          {% endfor %}
+        </div>
+      </div>
+
+      <div class="projects-grid" id="projectsGrid">
+        {% for project in projects %}
+        <article class="project-card reveal" data-project-category="{{ project.category }}">
+          <div class="project-card__media">
+            <img src="{% static project.image_static_path %}" alt="{{ project.title }} architecture diagram" loading="lazy">
+            <span class="project-card__cat">{{ project.get_category_display }}</span>
+            <span class="project-card__metric">{{ project.impact_metric }}</span>
+          </div>
+
+          <div class="project-card__body">
+            <h3 class="project-card__title">{{ project.title }}</h3>
+            <p class="project-card__tagline">{{ project.tagline }}</p>
+            <p class="project-card__summary">{{ project.summary }}</p>
+
+            <div class="tag-list">
+              {% for tech in project.tech_list %}
+              <span class="tech-tag">{{ tech }}</span>
+              {% endfor %}
+            </div>
+
+            <div class="project-card__footer">
+              <button type="button" class="btn btn--outline btn--sm js-open-project" data-slug="{{ project.slug }}">
+                Inspect Architecture
+                <svg class="icon icon--xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 3h6v6M10 14L21 3M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>
+              </button>
+              {% if project.github_url %}
+              <a href="{{ project.github_url }}" target="_blank" rel="noopener noreferrer" class="project-card__link">
+                GitHub →
+              </a>
+              {% endif %}
+            </div>
+          </div>
+        </article>
+        {% endfor %}
+      </div>
+    </div>
+  </section>
+
+  <!-- Education & Engineering Journey -->
+  <section class="section section--alt" id="education">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="mono-tag">04 // EDUCATION & TRAJECTORY</span>
+        <h2 class="section-title">Academic Foundation & AI Focus.</h2>
+      </div>
+
+      <div class="timeline">
+        {% for item in timeline_items %}
+        <article class="timeline-card reveal">
+          <div class="timeline-card__marker" aria-hidden="true"></div>
+          <div class="timeline-card__content">
+            <div class="timeline-card__meta">
+              <span class="timeline-card__type">{{ item.get_item_type_display }}</span>
+              <span class="timeline-card__period">{{ item.period }}</span>
+            </div>
+            <h3 class="timeline-card__title">{{ item.title }}</h3>
+            <p class="timeline-card__org">{{ item.organization }}</p>
+            <p class="timeline-card__desc">{{ item.description }}</p>
+            {% if item.highlights_list %}
+            <div class="tag-list">
+              {% for badge in item.highlights_list %}
+              <span class="tech-tag tech-tag--subtle">{{ badge }}</span>
+              {% endfor %}
+            </div>
+            {% endif %}
+          </div>
+        </article>
+        {% endfor %}
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact Section -->
+  <section class="section" id="contact">
+    <div class="container">
+      <div class="contact-shell reveal">
+        <div class="contact-shell__info">
+          <span class="mono-tag">05 // INITIATE CONTACT</span>
+          <h2 class="section-title">Let's build something intelligent together.</h2>
+          <p class="contact-shell__lead">
+            Looking for an AI Engineer to architect LLM workflows, build custom ML pipelines, or ship a Django-powered intelligent product? Drop a message directly—stored live via Django.
+          </p>
+
+          <div class="contact-details">
+            <div class="contact-detail-card">
+              <span class="contact-detail-card__label">Direct Email</span>
+              <div class="contact-detail-card__row">
+                <strong id="directEmail">{{ profile.email|default:"milan.magrati@ai-engineer.dev" }}</strong>
+                <button type="button" class="copy-btn" id="copyEmailBtn" data-copy="{{ profile.email|default:'milan.magrati@ai-engineer.dev' }}">Copy</button>
+              </div>
+            </div>
+
+            <div class="contact-detail-card">
+              <span class="contact-detail-card__label">Education & Credentials</span>
+              <strong>{{ profile.education|default:"Bachelor of Engineering in Information Technology" }}</strong>
+            </div>
+
+            <div class="contact-detail-card">
+              <span class="contact-detail-card__label">Availability</span>
+              <strong class="text-emerald">{{ profile.location|default:"Open to Global Remote & Hybrid" }}</strong>
+            </div>
+          </div>
+        </div>
+
+        <form class="contact-form" id="contactForm" action="{% url 'portfolio:contact_submit' %}" method="post" novalidate>
+          {% csrf_token %}
+          <div class="form-row">
+            <div class="form-group">
+              <label for="id_name">Your Name</label>
+              <input type="text" id="id_name" name="name" placeholder="Ada Lovelace" required>
+              <span class="field-error" data-error-for="name"></span>
+            </div>
+            <div class="form-group">
+              <label for="id_email">Email Address</label>
+              <input type="email" id="id_email" name="email" placeholder="ada@company.ai" required>
+              <span class="field-error" data-error-for="email"></span>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="id_subject">Subject</label>
+            <input type="text" id="id_subject" name="subject" placeholder="AI Engineering Role / LLM Project" required>
+            <span class="field-error" data-error-for="subject"></span>
+          </div>
+
+          <div class="form-group">
+            <label for="id_message">Message</label>
+            <textarea id="id_message" name="message" rows="5" placeholder="Tell me about the AI system, team, or challenge you're working on..." required></textarea>
+            <span class="field-error" data-error-for="message"></span>
+          </div>
+
+          <div class="form-feedback" id="formFeedback" role="status" aria-live="polite"></div>
+
+          <button type="submit" class="btn btn--primary btn--lg btn--full" id="contactSubmitBtn">
+            <span class="btn__label">Send Message</span>
+            <span class="btn__spinner" aria-hidden="true"></span>
+          </button>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- Footer -->
+<footer class="footer">
+  <div class="container footer__inner">
+    <div class="footer__brand">
+      <span class="brand__mark brand__mark--sm">MM</span>
+      <div>
+        <strong>{{ profile.full_name|default:"Milan Magrati" }}</strong>
+        <p>{{ profile.role_title|default:"AI Engineer" }} • {{ profile.education|default:"Bachelor of Engineering in Information Technology" }}</p>
+      </div>
+    </div>
+
+    <div class="footer__links">
+      <a href="#about">About</a>
+      <a href="#projects">Projects</a>
+      <a href="#education">Education</a>
+      <a href="/admin/">Admin</a>
+      <a href="#top" class="back-to-top">Top ↑</a>
+    </div>
+  </div>
+  <div class="container footer__bottom">
+    <span>© {% now "Y" %} {{ profile.full_name|default:"Milan Magrati" }}. Crafted with Python Django, HTML, CSS & JavaScript.</span>
+  </div>
+</footer>
+
+<!-- Project Architecture Modal -->
+<div class="modal" id="projectModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" aria-hidden="true">
+  <div class="modal__backdrop" data-close-modal></div>
+  <div class="modal__panel">
+    <button type="button" class="modal__close" data-close-modal aria-label="Close modal">✕</button>
+    <div class="modal__meta">
+      <span class="mono-tag" id="modalCategory"></span>
+      <span class="modal__metric" id="modalMetric"></span>
+    </div>
+    <h3 class="modal__title" id="modalTitle"></h3>
+    <p class="modal__tagline" id="modalTagline"></p>
+
+    <div class="modal__section">
+      <h4>Problem Context</h4>
+      <p id="modalProblem"></p>
+    </div>
+
+    <div class="modal__section">
+      <h4>System Architecture & Engineering Highlights</h4>
+      <ul class="modal__list" id="modalHighlights"></ul>
+    </div>
+
+    <div class="modal__section">
+      <h4>Technology Stack</h4>
+      <div class="tag-list" id="modalTech"></div>
+    </div>
+
+    <div class="modal__actions">
+      <a href="#contact" class="btn btn--primary" id="modalInquireBtn" data-close-modal>Discuss This Architecture</a>
+      <a href="#" target="_blank" rel="noopener noreferrer" class="btn btn--ghost" id="modalGithubBtn">View on GitHub</a>
+    </div>
+  </div>
+</div>
+
+<!-- Structured Portfolio Data for Interactive JS -->
+<script id="projectsData" type="application/json">{{ projects_json|safe }}</script>
+{% endblock %}

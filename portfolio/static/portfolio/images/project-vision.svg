@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" fill="none">
+  <defs>
+    <radialGradient id="vis-glow" cx="50%" cy="50%" r="55%">
+      <stop offset="0%" stop-color="#10B981" stop-opacity="0.24"/>
+      <stop offset="55%" stop-color="#06B6D4" stop-opacity="0.12"/>
+      <stop offset="100%" stop-color="#07090E" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="vis-scan" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#10B981" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#10B981" stop-opacity="0.9"/>
+      <stop offset="100%" stop-color="#38BDF8" stop-opacity="0"/>
+    </linearGradient>
+    <pattern id="vis-grid" width="28" height="28" patternUnits="userSpaceOnUse">
+      <path d="M 28 0 L 0 0 0 28" fill="none" stroke="rgba(255,255,255,0.035)" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="800" height="450" fill="#07090E"/>
+  <rect width="800" height="450" fill="url(#vis-grid)"/>
+  <rect width="800" height="450" fill="url(#vis-glow)"/>
+
+  <!-- ViT Patch Grid Frame -->
+  <rect x="190" y="75" width="420" height="300" rx="16" fill="rgba(14,18,27,0.85)" stroke="rgba(56,189,248,0.3)" stroke-width="1.5"/>
+
+  <!-- Internal Patch Tiles -->
+  <g stroke="rgba(56,189,248,0.14)" stroke-width="1">
+    <line x1="260" y1="75" x2="260" y2="375"/>
+    <line x1="330" y1="75" x2="330" y2="375"/>
+    <line x1="400" y1="75" x2="400" y2="375"/>
+    <line x1="470" y1="75" x2="470" y2="375"/>
+    <line x1="540" y1="75" x2="540" y2="375"/>
+    <line x1="190" y1="135" x2="610" y2="135"/>
+    <line x1="190" y1="195" x2="610" y2="195"/>
+    <line x1="190" y1="255" x2="610" y2="255"/>
+    <line x1="190" y1="315" x2="610" y2="315"/>
+  </g>
+
+  <!-- Highlighted Attention Patches -->
+  <rect x="331" y="136" width="68" height="58" fill="#10B981" fill-opacity="0.16"/>
+  <rect x="401" y="136" width="68" height="58" fill="#38BDF8" fill-opacity="0.18"/>
+  <rect x="331" y="196" width="68" height="58" fill="#38BDF8" fill-opacity="0.22"/>
+  <rect x="401" y="196" width="68" height="58" fill="#10B981" fill-opacity="0.24"/>
+
+  <!-- Optical Depth Wireframe Rings -->
+  <circle cx="400" cy="225" r="88" stroke="#38BDF8" stroke-width="1.5" stroke-opacity="0.65"/>
+  <circle cx="400" cy="225" r="54" stroke="#10B981" stroke-width="1.5" stroke-dasharray="6 4"/>
+  <circle cx="400" cy="225" r="18" fill="rgba(16,185,129,0.22)" stroke="#10B981" stroke-width="2"/>
+
+  <!-- Target Bounding Brackets -->
+  <g stroke="#10B981" stroke-width="2.5" stroke-linecap="round">
+    <path d="M318 148 V124 H342"/>
+    <path d="M482 148 V124 H458"/>
+    <path d="M318 292 V316 H342"/>
+    <path d="M482 292 V316 H458"/>
+  </g>
+
+  <!-- Horizontal Optical Scan Beam -->
+  <rect x="190" y="223" width="420" height="3" fill="url(#vis-scan)"/>
+
+  <!-- Corner Telemetry Indicators -->
+  <circle cx="222" cy="105" r="4" fill="#10B981"/>
+  <rect x="234" y="102" width="64" height="6" rx="3" fill="#94A3B8" fill-opacity="0.5"/>
+  <rect x="526" y="102" width="52" height="6" rx="3" fill="#38BDF8" fill-opacity="0.65"/>
+</svg>

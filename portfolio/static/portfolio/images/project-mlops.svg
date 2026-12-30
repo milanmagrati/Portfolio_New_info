@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" fill="none">
+  <defs>
+    <radialGradient id="ml-glow" cx="52%" cy="52%" r="55%">
+      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.22"/>
+      <stop offset="60%" stop-color="#F59E0B" stop-opacity="0.10"/>
+      <stop offset="100%" stop-color="#07090E" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="ml-area" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.32"/>
+      <stop offset="100%" stop-color="#38BDF8" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="ml-amber" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#F59E0B"/>
+      <stop offset="100%" stop-color="#38BDF8"/>
+    </linearGradient>
+    <pattern id="ml-grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M 32 0 L 0 0 0 32" fill="none" stroke="rgba(255,255,255,0.035)" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="800" height="450" fill="#07090E"/>
+  <rect width="800" height="450" fill="url(#ml-grid)"/>
+  <rect width="800" height="450" fill="url(#ml-glow)"/>
+
+  <!-- Telemetry Console Frame -->
+  <rect x="96" y="76" width="608" height="298" rx="16" fill="rgba(14,18,27,0.88)" stroke="rgba(255,255,255,0.1)"/>
+  <line x1="96" y1="120" x2="704" y2="120" stroke="rgba(255,255,255,0.08)"/>
+
+  <!-- Console Header Dots -->
+  <circle cx="124" cy="98" r="5" fill="#EF4444" fill-opacity="0.7"/>
+  <circle cx="142" cy="98" r="5" fill="#F59E0B" fill-opacity="0.7"/>
+  <circle cx="160" cy="98" r="5" fill="#10B981" fill-opacity="0.7"/>
+  <rect x="556" y="92" width="120" height="12" rx="6" fill="rgba(56,189,248,0.14)" stroke="rgba(56,189,248,0.35)"/>
+
+  <!-- Benchmark Curve Area -->
+  <path d="M132 326 L132 288 C195 278, 225 232, 290 226 C355 220, 395 174, 465 172 C535 170, 585 152, 668 144 L668 326 Z" fill="url(#ml-area)"/>
+  <path d="M132 288 C195 278, 225 232, 290 226 C355 220, 395 174, 465 172 C535 170, 585 152, 668 144" stroke="#38BDF8" stroke-width="2.6" stroke-linecap="round"/>
+
+  <!-- Secondary Drift Threshold Curve -->
+  <path d="M132 310 C210 302, 265 268, 340 272 C415 276, 470 236, 545 232 C605 228, 635 210, 668 206" stroke="url(#ml-amber)" stroke-width="2" stroke-dasharray="6 5"/>
+
+  <!-- Telemetry Milestone Nodes -->
+  <circle cx="290" cy="226" r="6" fill="#07090E" stroke="#38BDF8" stroke-width="2.5"/>
+  <circle cx="465" cy="172" r="6" fill="#07090E" stroke="#38BDF8" stroke-width="2.5"/>
+  <circle cx="668" cy="144" r="6.5" fill="#10B981" stroke="#E0F2FE" stroke-width="2"/>
+
+  <!-- Mini Metric Cards inside Console -->
+  <rect x="132" y="138" width="124" height="52" rx="10" fill="rgba(255,255,255,0.03)" stroke="rgba(255,255,255,0.08)"/>
+  <rect x="148" y="152" width="52" height="6" rx="3" fill="#64748B"/>
+  <rect x="148" y="166" width="84" height="10" rx="4" fill="#38BDF8" fill-opacity="0.7"/>
+
+  <rect x="272" y="138" width="124" height="52" rx="10" fill="rgba(255,255,255,0.03)" stroke="rgba(255,255,255,0.08)"/>
+  <rect x="288" y="152" width="46" height="6" rx="3" fill="#64748B"/>
+  <rect x="288" y="166" width="76" height="10" rx="4" fill="#10B981" fill-opacity="0.7"/>
+</svg>
