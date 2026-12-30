@@ -7,6 +7,7 @@ Vercel (serverless Python + WhiteNoise) backed by Supabase (PostgreSQL).
 
 import os
 from pathlib import Path
+from urllib.parse import quote
 
 import dj_database_url
 
@@ -112,7 +113,24 @@ WSGI_APPLICATION = 'config.wsgi.application'
 
 # Database
 # Uses Supabase PostgreSQL when DATABASE_URL is set, else falls back to local SQLite.
-DATABASE_URL = os.environ.get('DATABASE_URL', '').strip()
+def _normalize_database_url(raw_url: str) -> str:
+    """Percent-encode unencoded special characters (e.g. @, #) inside the password."""
+    if '://' not in raw_url:
+        return raw_url
+    scheme, rest = raw_url.split('://', 1)
+    at_idx = rest.rfind('@')
+    if at_idx == -1:
+        return raw_url
+    userinfo, host_part = rest[:at_idx], rest[at_idx + 1:]
+    if ':' not in userinfo:
+        return raw_url
+    user, password = userinfo.split(':', 1)
+    if any(ch in password for ch in '@#?/ '):
+        password = quote(password, safe='')
+    return f'{scheme}://{user}:{password}@{host_part}'
+
+
+DATABASE_URL = _normalize_database_url(os.environ.get('DATABASE_URL', '').strip())
 
 if DATABASE_URL:
     DATABASES = {
