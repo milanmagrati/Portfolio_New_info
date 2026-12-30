@@ -3,15 +3,21 @@
 venv/
 env/
 
+# Environment variables & deployment metadata
+.env
+.env.local
+.vercel/
+
 # Python bytecode & caches
 __pycache__/
 *.py[cod]
 *$py.class
 *.egg-info/
 
-# Django local database & logs
+# Django local database, static build output & logs
 db.sqlite3
 db.sqlite3-journal
+staticfiles/
 *.log
 local_settings.py
 media/
