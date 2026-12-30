@@ -41,7 +41,7 @@ Open [http://127.0.0.1:8000/](http://127.0.0.1:8000/) in your browser.
    .\.venv\Scripts\python.exe manage.py seed_portfolio
    .\.venv\Scripts\python.exe manage.py createsuperuser
    ```
-3. **Import this repo in Vercel** (https://vercel.com) and set these Environment Variables (see `.env.example`):
+3. **Import this repo in Vercel** (https://vercel.com) and set these Environment Variables (matching your local `.env` file, with `DEBUG=False`):
    - `SECRET_KEY` — a strong random secret string
    - `DEBUG` — `False`
    - `ALLOWED_HOSTS` — `.vercel.app`
